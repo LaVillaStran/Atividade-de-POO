@@ -37,6 +37,8 @@ Com Visual Studio, informe a configuracao usada na compilacao:
 
     ctest --test-dir build -C Debug --output-on-failure
 
+    .\build\Debug\bar_demo.exe
+
 O teste `vivos_zero` roda a demonstracao e confere que a ultima linha e `vivos=0`,
 isto e, que todo produto criado foi destruido. Se aparecer "No tests were found" ou
 o diretorio `build` nao existir, rode antes os comandos de configurar e compilar acima.
