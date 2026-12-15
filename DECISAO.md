@@ -88,4 +88,4 @@ Log completo: `docs/erros/3_duas_bases_qt.txt`. O código entregue mantém AUTOM
 <!-- FIM_LOGS_REAIS -->
 
 ## Uso de assistente de IA nesta implementação
-Contei com o ChatGPT para analisar o ZIP, integrar os recursos internos, implementar Qt Widgets e ajustar CMake,rascunhar as respostas 9–12 com base no código (com compilação, testes e quebras rodando no ambiente do assistente). 
+Contei com o ChatGPT para analisar o código, integrar os recursos internos, implementar Qt Widgets e ajustar CMake,rascunhar as respostas 9–12 com base no código (com compilação, testes e quebras rodando no ambiente do assistente). 
