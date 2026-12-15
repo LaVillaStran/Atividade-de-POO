@@ -1,5 +1,4 @@
 #pragma once
-#include <iosfwd>
 #include <string>
 
 namespace bar {
@@ -27,8 +26,5 @@ private:
     std::string nome_;
     int quantidade_;
 };
-
-// R12: operador livre (o lado esquerdo e o ostream).
-std::ostream& operator<<(std::ostream& os, const Produto& produto);
 
 }  // namespace bar

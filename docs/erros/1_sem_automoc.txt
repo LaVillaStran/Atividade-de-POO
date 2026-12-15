@@ -1,0 +1,70 @@
+Registros reais de experimentos em copias temporarias.
+Projeto original preservado.
+Sistema: Linux-6.18.64-x86_64-with-glibc2.41
+$ cmake --version
+cmake version 4.5.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+$ c++ --version
+c++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ cmake -S . -B build -DBUILD_GUI=ON -DBUILD_TESTING=OFF
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /workspace/scratch/adb398eae5e2/tmp/qt-deps/root/usr/lib/x86_64-linux-gnu/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Found WrapVulkanHeaders: /workspace/scratch/adb398eae5e2/tmp/qt-deps/root/usr/include
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/bar-quebras-g44hu15u/sem_automoc/build
+
+$ cmake --build build --parallel 2
+[  6%] Building CXX object CMakeFiles/bar_lib.dir/src/produto.cpp.o
+[ 13%] Building CXX object CMakeFiles/bar_lib.dir/src/bebida.cpp.o
+[ 20%] Building CXX object CMakeFiles/bar_lib.dir/src/destilado.cpp.o
+[ 26%] Building CXX object CMakeFiles/bar_lib.dir/src/petisco.cpp.o
+[ 33%] Building CXX object CMakeFiles/bar_lib.dir/src/estoque.cpp.o
+[ 40%] Building CXX object CMakeFiles/bar_lib.dir/src/erros.cpp.o
+[ 46%] Building CXX object CMakeFiles/bar_lib.dir/src/exemplo.cpp.o
+[ 53%] Linking CXX static library libbar_lib.a
+[ 53%] Built target bar_lib
+[ 66%] Building CXX object CMakeFiles/bar_gui.dir/src/gui/main_gui.cpp.o
+[ 66%] Building CXX object CMakeFiles/bar_demo.dir/src/main.cpp.o
+[ 73%] Building CXX object CMakeFiles/bar_demo.dir/src/terminal/terminal_bar.cpp.o
+[ 80%] Building CXX object CMakeFiles/bar_demo.dir/src/terminal/saida.cpp.o
+[ 86%] Linking CXX executable bar_demo
+[ 86%] Built target bar_demo
+[ 93%] Building CXX object CMakeFiles/bar_gui.dir/src/gui/janela_bar.cpp.o
+[100%] Linking CXX executable bar_gui
+/usr/bin/ld: CMakeFiles/bar_gui.dir/src/gui/janela_bar.cpp.o: warning: relocation against `_ZTVN3bar9JanelaBarE' in read-only section `.text'
+/usr/bin/ld: CMakeFiles/bar_gui.dir/src/gui/main_gui.cpp.o: in function `bar::JanelaBar::~JanelaBar()':
+main_gui.cpp:(.text._ZN3bar9JanelaBarD2Ev[_ZN3bar9JanelaBarD5Ev]+0xf): undefined reference to `vtable for bar::JanelaBar'
+/usr/bin/ld: main_gui.cpp:(.text._ZN3bar9JanelaBarD2Ev[_ZN3bar9JanelaBarD5Ev]+0x1d): undefined reference to `vtable for bar::JanelaBar'
+/usr/bin/ld: main_gui.cpp:(.text._ZN3bar9JanelaBarD2Ev[_ZN3bar9JanelaBarD5Ev]+0x2c): undefined reference to `vtable for bar::JanelaBar'
+/usr/bin/ld: CMakeFiles/bar_gui.dir/src/gui/janela_bar.cpp.o: in function `bar::JanelaBar::JanelaBar(QWidget*)':
+janela_bar.cpp:(.text+0x66): undefined reference to `vtable for bar::JanelaBar'
+/usr/bin/ld: janela_bar.cpp:(.text+0x77): undefined reference to `vtable for bar::JanelaBar'
+/usr/bin/ld: CMakeFiles/bar_gui.dir/src/gui/janela_bar.cpp.o:janela_bar.cpp:(.text+0x89): more undefined references to `vtable for bar::JanelaBar' follow
+/usr/bin/ld: CMakeFiles/bar_gui.dir/src/gui/janela_bar.cpp.o: in function `bar::JanelaBar::tr(char const*, char const*, int)':
+janela_bar.cpp:(.text._ZN3bar9JanelaBar2trEPKcS2_i[_ZN3bar9JanelaBar2trEPKcS2_i]+0x2c): undefined reference to `bar::JanelaBar::staticMetaObject'
+/usr/bin/ld: warning: creating DT_TEXTREL in a PIE
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/bar_gui.dir/build.make:123: bar_gui] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:157: CMakeFiles/bar_gui.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

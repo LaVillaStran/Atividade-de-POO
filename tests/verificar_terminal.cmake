@@ -1,0 +1,8 @@
+execute_process(COMMAND "${PROGRAMA}" RESULT_VARIABLE retorno OUTPUT_VARIABLE saida ERROR_VARIABLE erro)
+if(NOT retorno EQUAL 0)
+    message(FATAL_ERROR "Terminal terminou com erro: ${erro}")
+endif()
+string(STRIP "${saida}" saida)
+if(NOT saida MATCHES "(^|\n)vivos=0$")
+    message(FATAL_ERROR "A ultima linha nao e vivos=0: ${saida}")
+endif()

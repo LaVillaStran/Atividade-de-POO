@@ -1,6 +1,5 @@
 #include "produto.hpp"
 
-#include <ostream>
 #include <utility>
 
 namespace bar {
@@ -19,10 +18,6 @@ Produto::Produto(std::string nome, int quantidade)
 std::string Produto::rotulo() const {
     return nome_ + " [" + detalhe() + "] " + formatar_reais(preco_venda_centavos()) +
            " | em estoque: " + std::to_string(quantidade_);
-}
-
-std::ostream& operator<<(std::ostream& os, const Produto& produto) {
-    return os << produto.rotulo();
 }
 
 }  // namespace bar
